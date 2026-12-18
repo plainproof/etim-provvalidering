@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Adresserna förutsätter förrådsnamnet plainproof/etim-provvalidering. Byt här om namnet ändras vid publicering. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://plainproof.github.io/etim-provvalidering/</loc></url>
+  <url><loc>https://plainproof.github.io/etim-provvalidering/om.html</loc></url>
+  <url><loc>https://plainproof.github.io/etim-provvalidering/pris.html</loc></url>
+  <url><loc>https://plainproof.github.io/etim-provvalidering/exempel/facit.html</loc></url>
+</urlset>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provvalidera artikeldata mot ETIM-struktur – Plainproof</title>
+<meta name="description" content="Gratis prov: tio artiklar kontrolleras mot klass, egenskaper, värdelistor och enheter. För el-, VVS- och byggleverantörer som ska leverera ETIM-data till grossist utan PIM-system.">
+<link rel="stylesheet" href="assets/style.css">
+<!-- INDEXERING (läggs in vid publicering): verifieringstaggen från Search Console. -->
+<!-- MÄTNING (aktiveras vid publicering, kakfri, samma upplägg som D-044): klistra in webbplatsens skriptrad från mätkontot här. Knapparna är redan märkta med data-umami-event. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ca1f3b-8210-454f-b77b-440663be75fb"></script>
+</head>
+<body>
+<p class="disclaimer" role="note"><strong>Viktigt:</strong> Demon kör mot en påhittad exempelmodell, inte mot den officiella ETIM-modellen. Fristående tjänst utan koppling till ETIM International, ETIM Sverige, Finfo eller VVS Information.</p>
+<header class="site-header">
+<a class="brand" href="index.html">Plainproof <span>etim-provvalidering</span></a>
+<nav aria-label="Huvudmeny"><a href="index.html" aria-current="page">Provvalidering</a> <a href="om.html">Metod och licens</a> <a href="pris.html">Pris</a></nav>
+</header>
+<main>
+<h1>Håller er artikeldata när grossisten läser in den?</h1>
+<p class="lead">Grossister inom el, VVS och bygg tar emot artikeldata i ETIM-struktur: varje artikel har en klass, klassen bestämmer vilka egenskaper som får finnas, och varje egenskap har en värdelista eller en enhet. Ett fel i en kod räcker för att raden ska studsa. Här kan du prova tio artiklar gratis och se vilka fel en maskinell kontroll hittar.</p>
+
+<div class="note"><p class="note-title">ETIM 11.0 släpptes den 1 december 2026</p>
+<p>Varje ny version lägger till, ändrar och tar bort klasser och egenskaper. Data som var rätt mot ETIM 10 behöver kontrolleras om. Artikel A-1009 i exemplet nedan visar hur en utgången klass ser ut i en kontroll.</p></div>
+
+<h2>Prova: tio artiklar</h2>
+<p>Rutan är förifylld med tio exempelartiklar. Tre är rätt och sju har inlagda fel, så du kan jämföra utfallet med <a href="exempel/facit.html">facit</a>. Du kan också ändra raderna eller klistra in egna, så länge de följer demomodellens koder.</p>
+
+<fieldset>
+<legend>Artikeldata</legend>
+<label for="rows" class="small">En rad per egenskapsvärde: <code>artikelnr;klass;egenskap;värde;enhet</code>. Högst tio artiklar.</label>
+<textarea id="rows" spellcheck="false" autocomplete="off"></textarea>
+<p class="small">Det du skriver in räknas i din webbläsare och skickas ingenstans. Sidan sätter inga kakor. Besök och knapptryck räknas anonymt.</p>
+</fieldset>
+<p class="actions">
+<button type="button" class="btn" id="run" data-umami-event="provkorning">Validera</button>
+<button type="button" class="btn ghost" id="reset">Återställ exemplet</button>
+</p>
+<div class="result" id="out" hidden aria-live="polite"></div>
+
+<h2>Vad kontrollen tittar på</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Kod</th><th>Kontroll</th><th>Exempel</th></tr></thead>
+<tbody>
+<tr><td>E1</td><td>Klassen finns i modellen</td><td>Felstavad eller påhittad klasskod</td></tr>
+<tr><td>E2</td><td>Klassen gäller i aktuell version</td><td>Klass som utgått och ersatts vid versionsbyte</td></tr>
+<tr><td>E3</td><td>Egenskapen hör till klassen</td><td>Bredd angiven på en kulventil</td></tr>
+<tr><td>E4</td><td>Numeriska värden är tal</td><td><code>16A</code> i värdefältet, eller decimalkomma</td></tr>
+<tr><td>E5</td><td>Enheten är den egenskapen kräver</td><td>VA i stället för W</td></tr>
+<tr><td>E6</td><td>Värdet finns i egenskapens värdelista</td><td>Fritext <code>IP44</code> i stället för värdekod</td></tr>
+<tr><td>E7</td><td>Logiska värden är true eller false</td><td><code>ja</code></td></tr>
+<tr><td>E8</td><td>Egenskaper som mottagaren kräver är ifyllda</td><td>Utlösningskarakteristik saknas på en dvärgbrytare</td></tr>
+<tr><td>E9</td><td>Varje egenskap anges en gång per artikel</td><td>Dubblettrad</td></tr>
+<tr><td>E10</td><td>En artikel har en klass</td><td>Två klasskoder på samma artikelnummer</td></tr>
+<tr><td>E11</td><td>Raden går att läsa</td><td>Fel antal fält</td></tr>
+</tbody></table></div>
+<p class="small">Reglerna är fasta. Samma indata ger samma utfall, varje gång. Vilka egenskaper som krävs (E8) bestäms av mottagaren, inte av ETIM; demon använder en egen exempelprofil.</p>
+
+<h2>Demomodellen</h2>
+<p>Demon har fyra produktsorter: downlight, dvärgbrytare, kulventil och kabelränna. Modellen är påhittad och använder egna koder som börjar på X (<code>XC</code>, <code>XF</code>, <code>XV</code>) för att inte förväxlas med officiella ETIM-koder (<code>EC</code>, <code>EF</code>, <code>EV</code>, <code>EU</code>). Uppbyggnaden är densamma. <a href="om.html">Läs om metod, licens och vad demon inte gör</a>.</p>
+
+<h2>Från datablad till färdig fil</h2>
+<p>Provet kontrollerar rader som redan är kodade. Det tunga arbetet är steget före: att läsa mått och tekniska egenskaper ur PDF-datablad och Excel-listor och sätta rätt klass, egenskap, värde och enhet på varje artikel. Katalogkörningen är tänkt att göra det steget, validera resultatet mot den officiella modellen och visa var i databladet varje värde kommer ifrån. Den finns inte att köpa ännu. <a href="pris.html">Se pris och vad som ingår</a>.</p>
+</main>
+<footer class="site-footer">
+<p><strong>Plainproof</strong> · version 0.1 · byggd 2026-12-10</p>
+<p>Sammanställt med AI-stöd. Alla exempelartiklar och demomodellen är påhittade. Ingen data ur ETIM-klassifikationen ingår.</p>
+<p>Fel eller synpunkter: <a href="https://github.com/plainproof/etim-provvalidering/issues" rel="noopener noreferrer">öppna ett ärende (Issue) i Plainproofs repo</a></p>
+</footer>
+<script src="assets/model.js"></script>
+<script src="assets/validator.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facit för exempelartiklarna – Plainproof etim-provvalidering</title>
+<link rel="stylesheet" href="../assets/style.css">
+<!-- MÄTNING (aktiveras vid publicering): samma skriptrad som i index.html. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ca1f3b-8210-454f-b77b-440663be75fb"></script>
+</head>
+<body>
+<p class="disclaimer" role="note"><strong>Viktigt:</strong> Demon kör mot en påhittad exempelmodell, inte mot den officiella ETIM-modellen. Fristående tjänst utan koppling till ETIM International, ETIM Sverige, Finfo eller VVS Information.</p>
+<header class="site-header">
+<a class="brand" href="../index.html">Plainproof <span>etim-provvalidering</span></a>
+<nav aria-label="Huvudmeny"><a href="../index.html">Provvalidering</a> <a href="../om.html">Metod och licens</a> <a href="../pris.html">Pris</a></nav>
+</header>
+<main>
+<h1>Facit för exempelartiklarna</h1>
+<p class="lead">De tio exempelartiklarna på startsidan är påhittade. Tre är rätt. Sju har sammanlagt åtta inlagda fel. Kontrollen ska hitta alla åtta och inte anmärka på något annat.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Artikel</th><th>Produktsort</th><th>Väntat utfall</th><th>Inlagt fel</th></tr></thead>
+<tbody>
+<tr class="fair"><td>A-1001</td><td>Downlight</td><td>Godkänd</td><td>Inget</td></tr>
+<tr class="hit"><td>A-1002</td><td>Downlight</td><td>E6</td><td>Kapslingsklass skriven som fritext (IP44) i stället för värdekoden XV102.</td></tr>
+<tr class="hit"><td>A-1003</td><td>Downlight</td><td>E5</td><td>Effekt angiven i VA. Egenskapen har enheten W.</td></tr>
+<tr class="fair"><td>A-1004</td><td>Dvärgbrytare</td><td>Godkänd</td><td>Inget</td></tr>
+<tr class="hit"><td>A-1005</td><td>Dvärgbrytare</td><td>E8</td><td>Utlösningskarakteristik (XF012) saknas men krävs i demoprofilen.</td></tr>
+<tr class="hit"><td>A-1006</td><td>Dvärgbrytare</td><td>E4</td><td>Enheten ligger i värdefältet (16A). Värdet ska vara ett tal.</td></tr>
+<tr class="fair"><td>A-1007</td><td>Kulventil</td><td>Godkänd</td><td>Inget</td></tr>
+<tr class="hit"><td>A-1008</td><td>Kulventil</td><td>E3</td><td>Bredd (XF030) hör till kabelrännor, inte till kulventiler.</td></tr>
+<tr class="hit"><td>A-1009</td><td>Kabelränna</td><td>E2</td><td>Klassen XC0004 är utgången i demomodell 11 och ersatt av XC0005.</td></tr>
+<tr class="hit"><td>A-1010</td><td>Kabelränna</td><td>E9 och E4</td><td>Samma egenskap angiven två gånger, och decimalkomma (60,5).</td></tr>
+</tbody></table></div>
+<p>Facit ligger också i koden (<code>assets/model.js</code>), och startsidan räknar själv ut hur många av de inlagda felen som hittades, hur många som missades och hur många falsklarm som gavs.</p>
+<p><a href="../index.html">Tillbaka till provvalideringen</a></p>
+</main>
+<footer class="site-footer">
+<p><strong>Plainproof</strong> · version 0.1 · byggd 2026-12-10</p>
+<p>Sammanställt med AI-stöd. Alla exempelartiklar och demomodellen är påhittade. Ingen data ur ETIM-klassifikationen ingår.</p>
+<p>Fel eller synpunkter: <a href="https://github.com/plainproof/etim-provvalidering/issues" rel="noopener noreferrer">öppna ett ärende (Issue) i Plainproofs repo</a></p>
+</footer>
+</body>
+</html>

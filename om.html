@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metod och licens – Plainproof etim-provvalidering</title>
+<meta name="description" content="Hur provvalideringen fungerar, vad demomodellen är, hur ETIM-klassifikationen är licensierad och vad demon inte gör.">
+<link rel="stylesheet" href="assets/style.css">
+<!-- MÄTNING (aktiveras vid publicering): samma skriptrad som i index.html. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ca1f3b-8210-454f-b77b-440663be75fb"></script>
+</head>
+<body>
+<p class="disclaimer" role="note"><strong>Viktigt:</strong> Demon kör mot en påhittad exempelmodell, inte mot den officiella ETIM-modellen. Fristående tjänst utan koppling till ETIM International, ETIM Sverige, Finfo eller VVS Information.</p>
+<header class="site-header">
+<a class="brand" href="index.html">Plainproof <span>etim-provvalidering</span></a>
+<nav aria-label="Huvudmeny"><a href="index.html">Provvalidering</a> <a href="om.html" aria-current="page">Metod och licens</a> <a href="pris.html">Pris</a></nav>
+</header>
+<main>
+<h1>Metod och licens</h1>
+
+<h2>Vad ETIM-klassning är</h2>
+<p>ETIM är en internationell klassifikation för tekniska produkter. Den beskriver inte enskilda artiklar utan vilka uppgifter en viss sorts produkt ska ha. Modellen har fyra byggstenar:</p>
+<ul>
+<li><strong>Klass.</strong> Produktsorten, till exempel en dvärgbrytare. Varje artikel hör till en klass.</li>
+<li><strong>Egenskap.</strong> Det klassen beskrivs med, till exempel märkström. En klass har en fast lista egenskaper.</li>
+<li><strong>Värde.</strong> För egenskaper med fasta alternativ finns en värdelista med koder. Fritext är inte tillåten.</li>
+<li><strong>Enhet.</strong> Numeriska egenskaper har en bestämd enhet.</li>
+</ul>
+<p>Den som tar emot data kan därför kontrollera den maskinellt. Det är också skälet till att fel inte släpps igenom: en egenskap som inte hör till klassen, eller ett värde utanför listan, går inte att läsa in.</p>
+
+<h2>Hur provet räknar</h2>
+<p>Provet läser en rad per egenskapsvärde och prövar elva fasta regler, E1 till E11, som står på <a href="index.html">startsidan</a>. Ingen språkmodell är inblandad i kontrollen. Samma indata ger samma utfall. De tio exempelartiklarna har ett <a href="exempel/facit.html">facit</a> med åtta inlagda fel, och sidan visar hur många av dem kontrollen hittar.</p>
+
+<h2>Demomodellen är påhittad</h2>
+<p>Demon innehåller fem klasskoder för fyra produktsorter (en kod är utgången) med sammanlagt 19 egenskaper. De är skrivna för den här sidan och är inte hämtade ur ETIM-klassifikationen. Koderna börjar på X för att ingen ska ta dem för officiella. Följande är alltså exempel och inte fakta om ETIM:</p>
+<ul>
+<li>vilka egenskaper de fyra klasserna har och vad de heter,</li>
+<li>vilka egenskaper som krävs (ETIM anger inte vad som är obligatoriskt, det gör mottagaren),</li>
+<li>att kabelrännan har bytt klass mellan två versioner. Exemplet visar hur ett versionsbyte ser ut i en kontroll, inte vad som ändrades i ETIM 11.</li>
+</ul>
+
+<h2>Licens för ETIM-klassifikationen</h2>
+<p>ETIM-klassifikationen ges ut av ETIM International och får användas fritt under Open Data Commons Attribution License (ODC-BY), med krav på att källan anges. Nationella språkversioner förvaltas av respektive landsorganisation. Den svenska översättningen hör till ETIM Sverige och används inte här.</p>
+<p>Den här demon innehåller ingen data ur klassifikationen. En katalogkörning görs mot den officiella engelska modellen, och levererade filer bär då den här källhänvisningen:</p>
+<p class="note">Contains information from the ETIM classification model, which is made available by ETIM International (etim-international.com) under the Open Data Commons Attribution License (ODC-BY).</p>
+<p>Plainproof är inte medlem i eller godkänt av ETIM International eller ETIM Sverige, och ger inte ut någon egen eller utökad variant av klassifikationen.</p>
+
+<h2>Vad demon inte gör</h2>
+<ul>
+<li>Den läser inte PDF-datablad eller Excel-filer. Den kontrollerar rader som redan är kodade.</li>
+<li>Den kontrollerar inte mot den officiella modellen och säger därför inget om era verkliga artiklar.</li>
+<li>Den kontrollerar inte E-nummer, RSK-nummer eller GTIN.</li>
+<li>Den skapar ingen fil i BMEcat eller annat utbytesformat.</li>
+</ul>
+
+<h2>Mätning och personuppgifter</h2>
+<p>Sidan sätter inga kakor och har inga formulär som skickar något. Besök, valideringar och klick på beställningsknapparna räknas anonymt med ett kakfritt statistikverktyg. Det du skriver i rutan på startsidan räknas i din webbläsare och ingår inte i statistiken.</p>
+</main>
+<footer class="site-footer">
+<p><strong>Plainproof</strong> · version 0.1 · byggd 2026-12-10</p>
+<p>Sammanställt med AI-stöd. Alla exempelartiklar och demomodellen är påhittade. Ingen data ur ETIM-klassifikationen ingår.</p>
+<p>Fel eller synpunkter: <a href="https://github.com/plainproof/etim-provvalidering/issues" rel="noopener noreferrer">öppna ett ärende (Issue) i Plainproofs repo</a></p>
+</footer>
+</body>
+</html>
